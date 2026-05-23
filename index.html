@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scar_OnTT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-label">Scar_OnTT</div>
+      <p class="brand-subtitle">Public exposure dashboard for community records.</p>
+    </div>
+    <div class="status-panel">
+      <span id="user-status">Not signed in</span>
+      <button id="logout-button" type="button" class="ghost-button hidden">Logout</button>
+    </div>
+    <div class="session-message-panel">
+      <span id="session-message">Ready to post your next exposure.</span>
+    </div>
+  </header>
+  <main>
+    <section id="login-section" class="page-section">
+      <div class="login-card">
+        <h1>Scar_OnTT</h1>
+        <p class="login-description">Please sign in to access the site. All of this is for people to get public info about the people that discriminate on this platform.</p>
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter username" autocomplete="username" />
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password" autocomplete="current-password" />
+        <div class="terms-row">
+          <input type="checkbox" id="terms-checkbox" />
+          <label for="terms-checkbox">Anything you upload here will be permanent with your username, the owner of this website takes no responsibility. Anything you upload is at your own risk.</label>
+        </div>
+        <button id="login-button" type="button">Sign In</button>
+        <button id="tiktok-signin-button" type="button" class="social-button tiktok-button">Sign in with TikTok</button>
+        <p class="contact-info">Contact for more info: <a href="mailto:scarontt324@gmail.com">scarontt324@gmail.com</a></p>
+        <p id="login-error" class="error-message"></p>
+      </div>
+    </section>
+
+    <section id="app-section" class="page-section hidden">
+      <header class="app-header">
+        <input id="search-input" class="search-input" placeholder="Search usernames, folders, or text..." />
+        <div id="search-results" class="search-results"></div>
+        <h1>Scar_OnTT</h1>
+        <p>this is for expose lives about people that fucked up</p>
+        <p class="app-note">All of this is for people to get public info about the people that discriminate on this platform.</p>
+        <p class="folder-note">When uploading, create a folder named after the person and post everything inside that folder.</p>
+        <div class="activity-banner">Use search, filters, and the remove button below to keep your feed clean and focused.</div>
+        <div class="featured-panel">
+          <h2>Top folders this session</h2>
+          <div id="featured-folders" class="featured-list">No folders yet.</div>
+        </div>
+        <div class="stats-panel">
+          <div class="stats-card">
+            <span>Total uploads</span>
+            <strong id="stats-total">0</strong>
+          </div>
+          <div class="stats-card">
+            <span>Live recordings</span>
+            <strong id="stats-live">0</strong>
+          </div>
+          <div class="stats-card">
+            <span>Unique folders</span>
+            <strong id="stats-folders">0</strong>
+          </div>
+        </div>
+        <div class="tool-row">
+          <div class="quick-filters">
+            <button type="button" class="filter-button active" data-filter="all">All</button>
+            <button type="button" class="filter-button" data-filter="post">Posts</button>
+            <button type="button" class="filter-button" data-filter="live">Live</button>
+          </div>
+          <div class="tool-actions">
+            <select id="sort-select" class="sort-select">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+            <button id="clear-search-button" class="ghost-button hidden" type="button">Clear search</button>
+            <button id="clear-my-uploads-button" class="ghost-button hidden" type="button">Remove my uploads</button>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-card">
+            <span>Live pulse</span>
+            <strong id="live-pulse">Stable</strong>
+          </div>
+          <div class="info-card">
+            <span>Upload streak</span>
+            <strong id="upload-streak">0 posts</strong>
+          </div>
+          <div class="info-card">
+            <span>System alert</span>
+            <strong id="system-alert">No issues</strong>
+          </div>
+        </div>
+        <div class="quick-actions">
+          <button id="toggle-theme-button" class="ghost-button" type="button">Toggle neon mode</button>
+          <button id="share-button" class="ghost-button" type="button">Copy site URL</button>
+          
+        </div>
+        <section class="guide-card">
+          <h2>Insane mode checklist</h2>
+          <ul>
+            <li>Use the search bar to rapidly locate folders or keywords.</li>
+            <li>Upload your evidence and keep every folder organized.</li>
+            <li>Use filters and remove your own uploads to keep the feed clean.</li>
+          </ul>
+        </section>
+        <section class="recent-actions-card">
+          <h2>Recent actions</h2>
+          <div id="recent-actions" class="recent-actions">No actions logged yet.</div>
+        </section>
+      </header>
+
+      <section class="content-card">
+        <h2>Upload photos and videos and what it is about</h2>
+        <label for="folder-input">Folder / Person's name</label>
+        <input id="folder-input" class="folder-input" placeholder="Create a folder name (person's full name)" />
+        <textarea id="story-text" placeholder="Type about the person and the photos..." rows="5"></textarea>
+        <div class="upload-row">
+          <label class="upload-label">
+            Upload Photo
+            <input type="file" id="photo-input" accept="image/*" />
+          </label>
+          <label class="upload-label">
+            Upload Video
+            <input type="file" id="video-input" accept="video/*" />
+          </label>
+        </div>
+        <div id="preview-container" class="preview-card hidden">
+          <h3>Selected preview</h3>
+          <div id="preview-media" class="preview-media"></div>
+        </div>
+        <button id="post-button" type="button">Post Permanently</button>
+      </section>
+
+      <section class="posts-card">
+        <h2>Public Expose Feed</h2>
+        <div id="posts"></div>
+      </section>
+      <section class="live-card content-card">
+        <h2>Live Recordings</h2>
+        <p>Upload video recordings (permanently visible)</p>
+        <div class="upload-row">
+          <label for="live-folder-input">Folder / Person's name</label>
+          <input id="live-folder-input" class="folder-input" placeholder="Folder name for this live recording" />
+        </div>
+        <div class="upload-row">
+          <label class="upload-label">
+            Upload Live Video
+            <input type="file" id="live-video-input" accept="video/*" />
+          </label>
+        </div>
+        <div id="live-preview-container" class="preview-card hidden">
+          <h3>Live preview</h3>
+          <div id="live-preview-media" class="preview-media"></div>
+        </div>
+        <button id="post-live-button" type="button">Post Live Recording</button>
+        <div id="live-recordings" style="margin-top:16px"></div>
+      </section>
+      <section class="footer-card">
+        <p>Contact for more info: <a href="mailto:scarontt324@gmail.com">scarontt324@gmail.com</a></p>
+        <p>Everything posted here is intended for public exposure and may be visible to others.</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
